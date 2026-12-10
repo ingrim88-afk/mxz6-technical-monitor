@@ -1,11 +1,11 @@
 {
   "status": "STALE",
-  "attempted_msk": "2026-12-09T22:38:47.420332+03:00",
+  "attempted_msk": "2026-12-10T11:34:27.334128+03:00",
   "last_successful_calculation_msk": "2026-11-23T21:30:26.241980+03:00",
   "attempts": 3,
   "failure": {
     "phase": "fetch",
-    "error": "HTTPSConnectionPool(host='iss.moex.com', port=443): Max retries exceeded with url: /iss/engines/futures/markets/forts/boards/rfud/securities/MXZ6/candles.json?from=2026-12-04+22%3A38%3A42&till=2026-12-09+22%3A22%3A42&interval=1&start=0&iss.meta=off (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1011)')))",
-    "attempted_msk": "2026-12-09T22:38:47.419422+03:00"
+    "error": "HTTPSConnectionPool(host='iss.moex.com', port=443): Max retries exceeded with url: /iss/engines/futures/markets/forts/boards/rfud/securities/MXZ6/candles.json?from=2026-12-05+11%3A34%3A21&till=2026-12-10+11%3A18%3A21&interval=1&start=0&iss.meta=off (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1011)')))",
+    "attempted_msk": "2026-12-10T11:34:27.333197+03:00"
   }
 }
