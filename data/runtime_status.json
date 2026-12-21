@@ -1,11 +1,11 @@
 {
   "status": "STALE",
-  "attempted_msk": "2026-12-21T19:36:33.698257+03:00",
+  "attempted_msk": "2026-12-21T19:38:08.128664+03:00",
   "last_successful_calculation_msk": "2026-11-23T21:30:26.241980+03:00",
   "attempts": 3,
   "failure": {
     "phase": "fetch",
-    "error": "HTTPSConnectionPool(host='iss.moex.com', port=443): Max retries exceeded with url: /iss/engines/futures/markets/forts/boards/rfud/securities/MXZ6/candles.json?from=2026-12-16+19%3A36%3A12&till=2026-12-21+19%3A20%3A12&interval=1&start=0&iss.meta=off (Caused by ConnectTimeoutError(<HTTPSConnection(host='iss.moex.com', port=443) at 0x7f04c6595e80>, 'Connection to iss.moex.com timed out. (connect timeout=16)'))",
-    "attempted_msk": "2026-12-21T19:36:33.696518+03:00"
+    "error": "HTTPSConnectionPool(host='iss.moex.com', port=443): Max retries exceeded with url: /iss/engines/futures/markets/forts/boards/rfud/securities/MXZ6/candles.json?from=2026-12-16+19%3A38%3A01&till=2026-12-21+19%3A22%3A01&interval=1&start=0&iss.meta=off (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1011)')))",
+    "attempted_msk": "2026-12-21T19:38:08.127393+03:00"
   }
 }
