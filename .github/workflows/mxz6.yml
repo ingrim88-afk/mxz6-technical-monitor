@@ -12,6 +12,8 @@ on:
       - 'tests.py'
       - 'test_stage_a.py'
       - 'operations.py'
+      - 'moex_transport.py'
+      - 'test_recovery.py'
       - 'test_operations.py'
       - '.github/workflows/mxz6.yml'
   schedule:
@@ -48,7 +50,7 @@ jobs:
       - name: Install requirements
         run: python -m pip install -r requirements.txt
       - name: Validate indicators and Stage A shadow behavior
-        run: python -m unittest -v tests test_stage_a test_operations
+        run: python -m unittest -v tests test_stage_a test_operations test_recovery
       - name: Fetch delayed MOEX data and calculate
         id: calculation
         continue-on-error: true

@@ -52,13 +52,17 @@ def page(signals: dict) -> str:
         risk = '<table>' + ''.join('<tr><td>'+label+'</td><td>'+esc(num(position[key]))+'</td></tr>' for label,key in [('Виртуальный вход','entry'),('Стоп','stop'),('Риск ₽ · 1 MIX','risk_rub_1_contract'),('Цель 2R','target')]) + '</table>'
     event_rows = ''.join('<tr><td>'+esc(e['bar_begin_msk'].replace('T',' ')[:16])+'</td><td>'+esc(e['to'])+'</td><td>'+esc(e['reason'])+'</td></tr>' for e in reversed(stage.get('recent_transitions', [])))
     legacy_note = ' Старые записи STALE_OR_INVALIDATED сохранены как история; их точные причины разобраны в аудите.' if any(e.get('reason') == 'STALE_OR_INVALIDATED' for e in stage.get('recent_transitions', [])) else ''
-    audit_note = '<p class="meta">'+esc(stage.get('replay_note', ''))+' <a href="stage_a_audit.json">Исторический аудит 19–20.11</a>.'+esc(legacy_note)+'</p>'
+    audit_note = '<p class="meta">'+esc(stage.get('replay_note', ''))+' <a href="stage_a_audit.json">Исторический аудит MXZ6 19–20.11</a>.'+esc(legacy_note)+'</p>'
     stage_card = f'<article class="card"><h2>Этап A · SHADOW · {esc(stage.get("state", "UNAVAILABLE"))}</h2><p>WATCH → ARMED → CONFIRMED · COVER / TAKE PROFIT</p><p class="warning">{esc(stage.get("execution_note", "Этап A недоступен"))}</p><p>Фильтр входа: {esc(stage.get("entry_gate", "—"))} · Переходов: {esc(stage.get("transition_count", 0))}</p>{risk}<div style="overflow-x:auto"><table>{event_rows}</table></div><p><a href="transitions.jsonl">Журнал переходов</a> · <a href="stage_a_backtest.json">Walk-forward: фиксированные правила</a></p></article>'
+    if runtime_failed:
+        # A failed refresh is not a new WATCH or a reusable historical setup.
+        cards = []
+        stage_card = '<article class="card"><h2>Этап A · SHADOW · DATA BLOCKED</h2><p>WATCH → ARMED → CONFIRMED · COVER / TAKE PROFIT</p><p class="warning">Расчёт недоступен. Старые уровни и виртуальная позиция скрыты: это не актуальный торговый сигнал.</p><p><a href="transitions.jsonl">Исторический журнал transitions.jsonl</a>.</p></article>'
     return f'''<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <meta http-equiv="refresh" content="300"/>
     <meta name="robots" content="noindex,nofollow"/>
-    <title>MXZ6 — Alligator, Fractals и RSI</title>
+    <title>{instrument} — Alligator, Fractals и RSI</title>
     <style>
     :root{{color-scheme:dark; font-family:system-ui,Roboto,-apple-system,sans-serif;background:#101823;color:#edf3fb}}
     *{{box-sizing:border-box}}body{{margin:0 auto;max-width:1000px;padding:16px 12px 48px}}
