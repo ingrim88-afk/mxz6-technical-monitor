@@ -1,0 +1,39 @@
+name: Market data recovery check
+
+on:
+  push:
+    branches: ['repair/market-data-2026-12-22']
+
+permissions:
+  contents: read
+
+jobs:
+  recovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - name: Regression tests (offline)
+        run: python -m unittest -v tests test_stage_a test_operations test_recovery
+      - name: Live read-only ISS calculation (no deployment)
+        run: |
+          python operations.py
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from stage_a import validate_shadow
+          s=json.loads(Path("site/signals.json").read_text())
+          validate_shadow(s)
+          assert s["runtime"]["failure"] is None, s["runtime"]
+          assert s["instrument"] == s["runtime"]["instrument"]
+          assert s["stage_a"]["health"]["status"] != "STALE"
+          print("LIVE OK", s["instrument"], s["generated_msk"], s["stage_a"]["health"])
+          PY
+      - name: Render dashboard without deploying
+        run: python dashboard.py --signals site/signals.json --out site/index.html

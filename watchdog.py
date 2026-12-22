@@ -23,6 +23,14 @@ def decision(now, signals, runs):
         age = (now-datetime.fromisoformat(signals['generated_msk'])).total_seconds()
     except (KeyError, TypeError, ValueError):
         return 'DISPATCH'
+    runtime = signals.get("runtime", {})
+    if runtime.get("status") == "STALE" and runtime.get("failure"):
+        try:
+            failed_age = (now - datetime.fromisoformat(runtime["attempted_msk"])).total_seconds()
+            if 0 <= failed_age < 900:
+                return "BACKOFF"
+        except (KeyError, TypeError, ValueError):
+            pass
     if age < -60 or age >= 240 or signals.get('stage_a',{}).get('health',{}).get('status') == 'STALE':
         return 'DISPATCH'
     return 'FRESH'

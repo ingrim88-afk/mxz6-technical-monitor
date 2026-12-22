@@ -17,6 +17,7 @@ from zoneinfo import ZoneInfo
 import numpy as np
 import pandas as pd
 import requests
+from moex_transport import MoexSession
 
 from stage_a import load_journal, load_state, run_engine, persist, validate_shadow, backtest
 
@@ -136,7 +137,7 @@ def remove_unfinished(df: pd.DataFrame, width: timedelta, cutoff: datetime) -> p
 
 def load_moex(ticker: str, now: datetime, delay_minutes: int = 16, h4_anchor: int = 1) -> dict[str, pd.DataFrame]:
     cutoff = now.astimezone(MSK) - timedelta(minutes=delay_minutes)
-    with requests.Session() as session:
+    with MoexSession() as session:
         minute = load_moex_interval(ticker, now - timedelta(days=5), cutoff, 1, session)
         hour = load_moex_interval(ticker, now - timedelta(days=55), cutoff, 60, session)
     bars5 = remove_unfinished(ohlcv_resample(minute, "5min"), timedelta(minutes=5), cutoff)
@@ -367,7 +368,7 @@ def main(argv=None) -> int:
         obj={"instrument":args.ticker,"source":args.source,"generated_msk":now.isoformat(),"delay":delay,"timeframes":snapshots}
         phase = "stage_a"
         events=load_journal(args.state_dir/"transitions.jsonl")
-        state=load_state(args.state_dir/"stage_a_state.json",events)
+        state=load_state(args.state_dir/"stage_a_state.json",events,instrument=args.ticker)
         stage=run_engine(analyzed,now,state,events,source=args.source)
         obj["stage_a"]=stage
         obj["code_sha"]=os.getenv("MXZ6_CODE_SHA",os.getenv("GITHUB_SHA","local"))
@@ -375,7 +376,7 @@ def main(argv=None) -> int:
         phase = "write"
         persist(args.out,state,events)
         if not args.no_backtest:
-            (args.out/"stage_a_backtest.json").write_text(json.dumps(backtest(analyzed,now),ensure_ascii=False,indent=2,allow_nan=False),encoding="utf-8")
+            (args.out/"stage_a_backtest.json").write_text(json.dumps(backtest(analyzed,now,instrument=args.ticker),ensure_ascii=False,indent=2,allow_nan=False),encoding="utf-8")
         (args.out/"signals.json").write_text(json.dumps(obj,ensure_ascii=False,indent=2),encoding="utf-8")
         text=report_md(args.ticker,args.source,delay,snapshots,now)
         text += "\n## Этап A · SHADOW\n\n" + f"Состояние: **{stage['state']}** · Источник: {stage['health']['status']} · Переходов: {len(events)}\n\n" + stage["execution_note"] + "\n"

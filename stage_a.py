@@ -53,8 +53,8 @@ def atr14(bars):
     return out
 
 
-def initial_state():
-    return {"version": VERSION, "state": "WATCH", "last_bar": None,
+def initial_state(instrument="MXZ6"):
+    return {"version": VERSION, "instrument": instrument, "state": "WATCH", "last_bar": None,
             "armed": None, "virtual_position": None}
 
 
@@ -68,15 +68,22 @@ def load_journal(path):
     return events
 
 
-def load_state(path, events):
-    state = json.loads(path.read_text(encoding="utf-8")) if path.exists() else initial_state()
+def load_state(path, events, instrument="MXZ6"):
+    state = json.loads(path.read_text(encoding="utf-8")) if path.exists() else initial_state(instrument)
     if state.get("version") != VERSION or state.get("state") not in STATES:
         raise ValueError("Incompatible Stage A state; explicit migration required")
-    # Every transition carries its state. Recover journal-before-checkpoint crashes.
-    if events:
-        event_state = events[-1]["state_after"]
+    # Legacy checkpoints had no instrument field and belonged to MXZ6.
+    # Preserve the old journal but never carry its stops or last bar into a new series.
+    if state.get("instrument", "MXZ6") != instrument:
+        state = initial_state(instrument)
+    current_events = [e for e in events if e.get("instrument", "MXZ6") == instrument]
+    if current_events:
+        event_state = current_events[-1]["state_after"]
+        if event_state.get("instrument", "MXZ6") != instrument:
+            raise ValueError("Stage A journal/state instrument mismatch")
         if state["last_bar"] is None or event_state["last_bar"] > state["last_bar"]:
             state = json.loads(json.dumps(event_state))
+    state["instrument"] = instrument
     return state
 
 
@@ -97,9 +104,10 @@ def transition(state, to, bar_time, observed, reason, events, details=None):
     previous = state["state"]
     state["state"] = to
     state["last_bar"] = bar_time
-    key = f"{VERSION}|MXZ6|{bar_time}|{previous}|{to}|{reason}"
+    instrument = state.get("instrument", "MXZ6")
+    key = f"{VERSION}|{instrument}|{bar_time}|{previous}|{to}|{reason}"
     event = {"id": hashlib.sha256(key.encode()).hexdigest()[:24], "version": VERSION,
-             "instrument": "MXZ6", "bar_begin_msk": bar_time,
+             "instrument": instrument, "bar_begin_msk": bar_time,
              "observed_msk": pd.Timestamp(observed).isoformat(), "from": previous, "to": to,
              "reason": reason, "mode": "shadow", "real_order": False,
              "details": details or {}, "state_after": json.loads(json.dumps(state))}
@@ -242,7 +250,7 @@ def run_engine(dataset, now, state, events, *, source="moex", backtest=False):
             "rules": RULES, "health": health, "armed": state["armed"],
             "virtual_position": state["virtual_position"],
             "last_processed_bar": state["last_bar"], "transition_count": len(events),
-            "recent_transitions": [{k: v for k, v in e.items() if k != "state_after"} for e in events[-12:]],
+            "recent_transitions": [{k: v for k, v in e.items() if k != "state_after"} for e in [x for x in events if x.get("instrument", "MXZ6") == state.get("instrument", "MXZ6")][-12:]],
             "execution_note": "Только виртуальная модель по задержанным закрытым свечам. Фактических заявок и изменений портфеля нет; риск без комиссий и проскальзывания."}
 
 
@@ -265,9 +273,9 @@ def validate_shadow(signals):
     assert all(e["mode"] == "shadow" and e["real_order"] is False for e in stage["recent_transitions"])
 
 
-def backtest(dataset, now):
+def backtest(dataset, now, instrument="MXZ6"):
     """Fixed-rule walk-forward replay, not parameter search or an execution claim."""
-    state, events = initial_state(), []
+    state, events = initial_state(instrument), []
     run_engine(dataset, now, state, events, backtest=True)
     exits = [e for e in events if e["to"] in ("COVER", "TAKE PROFIT")]
     return {"version": VERSION, "mode": "shadow", "fixed_rules": RULES,
