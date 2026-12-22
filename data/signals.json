@@ -64,9 +64,9 @@
     "portfolio_mutations_enabled": false,
     "processing_policy": "causal_shadow_replay_v2",
     "replay_note": "История обрабатывается по порядку закрытия. Поздно обнаруженные события виртуальны и не являются текущей командой на вход.",
-    "new_signals_allowed": true,
+    "new_signals_allowed": false,
     "no_chase_passed": false,
-    "entry_gate": "NO_CHASE_LIPS_DISTANCE",
+    "entry_gate": "CALCULATION_FAILED",
     "rules": {
       "atr_period": 14,
       "min_rsi": 30,
@@ -79,12 +79,12 @@
       "armed_bars": 6
     },
     "health": {
-      "status": "DELAYED",
+      "status": "STALE",
       "last_5m_end_msk": "2026-12-22T19:50:00+03:00",
       "candle_end_age_minutes": 20.54,
       "stale_after_minutes": 31,
       "expected_iss_delay_minutes": 16,
-      "new_signals_allowed": true,
+      "new_signals_allowed": false,
       "note": "ISS задержан. Возраст свечи и возраст расчёта — разные величины; при STALE новые сигналы блокируются."
     },
     "armed": null,
@@ -269,11 +269,15 @@
   },
   "code_sha": "d0af87d7e6c0cc808f0b6a11e55d3a703d3c67fa",
   "runtime": {
-    "status": "DELAYED",
-    "attempted_msk": "2026-12-22T20:10:46.169019+03:00",
+    "status": "STALE",
+    "attempted_msk": "2026-12-22T20:16:52.649485+03:00",
     "last_successful_calculation_msk": "2026-12-22T20:10:32.457665+03:00",
-    "instrument": "MXH7",
-    "attempts": 1,
-    "failure": null
+    "attempts": 3,
+    "attempted_instrument": "MXH7",
+    "failure": {
+      "phase": "fetch",
+      "error": "Active contract discovery: HTTPSConnectionPool(host='iss.moex.com', port=443): Max retries exceeded with url: /iss/engines/futures/markets/forts/boards/RFUD/securities.json?iss.meta=off&iss.only=securities%2Cmarketdata&securities.columns=SECID%2CSHORTNAME%2CLASTTRADEDATE%2CPREVOPENPOSITION%2CMINSTEP%2CSTEPPRICE&marketdata.columns=SECID%2COPENPOSITION (Caused by ConnectTimeoutError(<HTTPSConnection(host='iss.moex.com', port=443) at 0x7fd9e2fdf620>, 'Connection to iss.moex.com timed out. (connect timeout=25)'))",
+      "attempted_msk": "2026-12-22T20:16:52.648809+03:00"
+    }
   }
 }
