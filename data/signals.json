@@ -1,36 +1,36 @@
 {
   "instrument": "MXH7",
   "source": "moex",
-  "generated_msk": "2026-12-23T18:10:43.587215+03:00",
+  "generated_msk": "2026-12-23T18:35:36.144815+03:00",
   "delay": "Бесплатный ISS: 15+ минут. Отсекаем последние 16 минут и незакрытые свечи.",
   "timeframes": [
     {
       "timeframe": "5m",
-      "last_finished_candle_start_msk": "2026-12-23T17:45:00+03:00",
+      "last_finished_candle_start_msk": "2026-12-23T18:10:00+03:00",
       "age_minutes": 26,
-      "close": 225550.0,
-      "volume": 1314.0,
-      "rsi14": 70.55,
-      "jaw_blue": 224340.55,
-      "teeth_red": 224843.22,
-      "lips_green": 225124.39,
+      "close": 224700.0,
+      "volume": 1222.0,
+      "rsi14": 48.06,
+      "jaw_blue": 224645.46,
+      "teeth_red": 225053.55,
+      "lips_green": 225288.47,
       "allig_bearish": false,
-      "allig_bullish": true,
+      "allig_bullish": false,
       "upper_fractal_level": 225425.0,
       "lower_fractal_level": 224575.0,
       "down_fractal_broken_this_candle": false,
-      "up_fractal_broken_this_candle": true
+      "up_fractal_broken_this_candle": false
     },
     {
       "timeframe": "H1",
-      "last_finished_candle_start_msk": "2026-12-23T16:00:00+03:00",
-      "age_minutes": 131,
-      "close": 225075.0,
-      "volume": 46610.0,
-      "rsi14": 71.33,
-      "jaw_blue": 220914.09,
-      "teeth_red": 221389.56,
-      "lips_green": 222260.97,
+      "last_finished_candle_start_msk": "2026-12-23T17:00:00+03:00",
+      "age_minutes": 96,
+      "close": 225325.0,
+      "volume": 30824.0,
+      "rsi14": 72.28,
+      "jaw_blue": 220984.16,
+      "teeth_red": 221636.18,
+      "lips_green": 222531.27,
       "allig_bearish": false,
       "allig_bullish": true,
       "upper_fractal_level": 222475.0,
@@ -41,7 +41,7 @@
     {
       "timeframe": "H4",
       "last_finished_candle_start_msk": "2026-12-23T13:00:00+03:00",
-      "age_minutes": 311,
+      "age_minutes": 336,
       "close": 225075.0,
       "volume": 84674.0,
       "rsi14": 59.24,
@@ -64,9 +64,9 @@
     "portfolio_mutations_enabled": false,
     "processing_policy": "causal_shadow_replay_v2",
     "replay_note": "История обрабатывается по порядку закрытия. Поздно обнаруженные события виртуальны и не являются текущей командой на вход.",
-    "new_signals_allowed": false,
-    "no_chase_passed": true,
-    "entry_gate": "CALCULATION_FAILED",
+    "new_signals_allowed": true,
+    "no_chase_passed": false,
+    "entry_gate": "NO_CHASE_LIPS_DISTANCE",
     "rules": {
       "atr_period": 14,
       "min_rsi": 30,
@@ -79,17 +79,17 @@
       "armed_bars": 6
     },
     "health": {
-      "status": "STALE",
-      "last_5m_end_msk": "2026-12-23T17:50:00+03:00",
-      "candle_end_age_minutes": 20.73,
+      "status": "DELAYED",
+      "last_5m_end_msk": "2026-12-23T18:15:00+03:00",
+      "candle_end_age_minutes": 20.6,
       "stale_after_minutes": 31,
       "expected_iss_delay_minutes": 16,
-      "new_signals_allowed": false,
+      "new_signals_allowed": true,
       "note": "ISS задержан. Возраст свечи и возраст расчёта — разные величины; при STALE новые сигналы блокируются."
     },
     "armed": null,
     "virtual_position": null,
-    "last_processed_bar": "2026-12-23T17:45:00+03:00",
+    "last_processed_bar": "2026-12-23T18:10:00+03:00",
     "transition_count": 26,
     "recent_transitions": [
       {
@@ -267,17 +267,13 @@
     ],
     "execution_note": "Только виртуальная модель по задержанным закрытым свечам. Фактических заявок и изменений портфеля нет; риск без комиссий и проскальзывания."
   },
-  "code_sha": "3ef5488ebdd45c571e854e0a929ffe98afdc499f",
+  "code_sha": "f1b3177e28237b4ac3516c620e698ffc1a919238",
   "runtime": {
-    "status": "STALE",
-    "attempted_msk": "2026-12-23T18:17:56.505734+03:00",
-    "last_successful_calculation_msk": "2026-12-23T18:10:43.587215+03:00",
-    "attempts": 3,
-    "attempted_instrument": "MXH7",
-    "failure": {
-      "phase": "fetch",
-      "error": "Active contract discovery: HTTPSConnectionPool(host='iss.moex.com', port=443): Max retries exceeded with url: /iss/engines/futures/markets/forts/boards/RFUD/securities.json?iss.meta=off&iss.only=securities%2Cmarketdata&securities.columns=SECID%2CSHORTNAME%2CLASTTRADEDATE%2CPREVOPENPOSITION%2CMINSTEP%2CSTEPPRICE&marketdata.columns=SECID%2COPENPOSITION (Caused by ConnectTimeoutError(<HTTPSConnection(host='iss.moex.com', port=443) at 0x7f0a4ec5ba10>, 'Connection to iss.moex.com timed out. (connect timeout=25)'))",
-      "attempted_msk": "2026-12-23T18:17:56.505128+03:00"
-    }
+    "status": "DELAYED",
+    "attempted_msk": "2026-12-23T18:35:58.165387+03:00",
+    "last_successful_calculation_msk": "2026-12-23T18:35:36.144815+03:00",
+    "instrument": "MXH7",
+    "attempts": 1,
+    "failure": null
   }
 }
