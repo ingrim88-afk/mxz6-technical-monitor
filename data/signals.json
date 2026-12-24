@@ -1,30 +1,30 @@
 {
   "instrument": "MXH7",
   "source": "moex",
-  "generated_msk": "2026-12-24T18:25:48.007814+03:00",
+  "generated_msk": "2026-12-24T18:50:35.246992+03:00",
   "delay": "Бесплатный ISS: 15+ минут. Отсекаем последние 16 минут и незакрытые свечи.",
   "timeframes": [
     {
       "timeframe": "5m",
-      "last_finished_candle_start_msk": "2026-12-24T18:00:00+03:00",
+      "last_finished_candle_start_msk": "2026-12-24T18:25:00+03:00",
       "age_minutes": 26,
-      "close": 224375.0,
-      "volume": 379.0,
-      "rsi14": 54.41,
-      "jaw_blue": 224104.77,
-      "teeth_red": 224243.35,
-      "lips_green": 224394.99,
+      "close": 224000.0,
+      "volume": 344.0,
+      "rsi14": 42.79,
+      "jaw_blue": 224227.37,
+      "teeth_red": 224347.29,
+      "lips_green": 224348.88,
       "allig_bearish": false,
       "allig_bullish": false,
       "upper_fractal_level": 224650.0,
-      "lower_fractal_level": 224250.0,
+      "lower_fractal_level": 223800.0,
       "down_fractal_broken_this_candle": false,
       "up_fractal_broken_this_candle": false
     },
     {
       "timeframe": "H1",
       "last_finished_candle_start_msk": "2026-12-24T17:00:00+03:00",
-      "age_minutes": 86,
+      "age_minutes": 111,
       "close": 224425.0,
       "volume": 8110.0,
       "rsi14": 57.41,
@@ -41,7 +41,7 @@
     {
       "timeframe": "H4",
       "last_finished_candle_start_msk": "2026-12-24T13:00:00+03:00",
-      "age_minutes": 326,
+      "age_minutes": 351,
       "close": 224250.0,
       "volume": 44562.0,
       "rsi14": 54.44,
@@ -64,9 +64,9 @@
     "portfolio_mutations_enabled": false,
     "processing_policy": "causal_shadow_replay_v2",
     "replay_note": "История обрабатывается по порядку закрытия. Поздно обнаруженные события виртуальны и не являются текущей командой на вход.",
-    "new_signals_allowed": false,
-    "no_chase_passed": true,
-    "entry_gate": "CALCULATION_FAILED",
+    "new_signals_allowed": true,
+    "no_chase_passed": false,
+    "entry_gate": "NO_CHASE_LIPS_DISTANCE",
     "rules": {
       "atr_period": 14,
       "min_rsi": 30,
@@ -79,17 +79,17 @@
       "armed_bars": 6
     },
     "health": {
-      "status": "STALE",
-      "last_5m_end_msk": "2026-12-24T18:05:00+03:00",
-      "candle_end_age_minutes": 20.8,
+      "status": "DELAYED",
+      "last_5m_end_msk": "2026-12-24T18:30:00+03:00",
+      "candle_end_age_minutes": 20.59,
       "stale_after_minutes": 31,
       "expected_iss_delay_minutes": 16,
-      "new_signals_allowed": false,
+      "new_signals_allowed": true,
       "note": "ISS задержан. Возраст свечи и возраст расчёта — разные величины; при STALE новые сигналы блокируются."
     },
     "armed": null,
     "virtual_position": null,
-    "last_processed_bar": "2026-12-24T18:00:00+03:00",
+    "last_processed_bar": "2026-12-24T18:25:00+03:00",
     "transition_count": 26,
     "recent_transitions": [
       {
@@ -267,17 +267,13 @@
     ],
     "execution_note": "Только виртуальная модель по задержанным закрытым свечам. Фактических заявок и изменений портфеля нет; риск без комиссий и проскальзывания."
   },
-  "code_sha": "01e82da4b34998057da7c1d5839c8f8009e13d36",
+  "code_sha": "0c6fe22a55c1528806d910c192c9140a943b17a0",
   "runtime": {
-    "status": "STALE",
-    "attempted_msk": "2026-12-24T18:32:03.910733+03:00",
-    "last_successful_calculation_msk": "2026-12-24T18:25:48.007814+03:00",
-    "attempts": 3,
-    "attempted_instrument": "MXH7",
-    "failure": {
-      "phase": "fetch",
-      "error": "Active contract discovery: HTTPSConnectionPool(host='iss.moex.com', port=443): Max retries exceeded with url: /iss/engines/futures/markets/forts/boards/RFUD/securities.json?iss.meta=off&iss.only=securities%2Cmarketdata&securities.columns=SECID%2CSHORTNAME%2CLASTTRADEDATE%2CPREVOPENPOSITION%2CMINSTEP%2CSTEPPRICE&marketdata.columns=SECID%2COPENPOSITION (Caused by ConnectTimeoutError(<HTTPSConnection(host='iss.moex.com', port=443) at 0x7f5ed1556600>, 'Connection to iss.moex.com timed out. (connect timeout=25)'))",
-      "attempted_msk": "2026-12-24T18:32:03.910100+03:00"
-    }
+    "status": "DELAYED",
+    "attempted_msk": "2026-12-24T18:50:46.082946+03:00",
+    "last_successful_calculation_msk": "2026-12-24T18:50:35.246992+03:00",
+    "instrument": "MXH7",
+    "attempts": 1,
+    "failure": null
   }
 }
