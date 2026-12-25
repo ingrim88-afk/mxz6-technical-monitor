@@ -1,7 +1,7 @@
 {
   "status": "DELAYED",
-  "attempted_msk": "2026-12-25T19:50:38.689060+03:00",
-  "last_successful_calculation_msk": "2026-12-25T19:50:28.938519+03:00",
+  "attempted_msk": "2026-12-25T19:55:54.079442+03:00",
+  "last_successful_calculation_msk": "2026-12-25T19:55:42.766210+03:00",
   "instrument": "MXH7",
   "attempts": 1,
   "failure": null
