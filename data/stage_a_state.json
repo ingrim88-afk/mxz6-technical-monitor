@@ -2,12 +2,12 @@
   "version": "stage-a-1",
   "instrument": "MXH7",
   "state": "ARMED",
-  "last_bar": "2026-12-28T18:40:00+03:00",
+  "last_bar": "2026-12-28T18:45:00+03:00",
   "armed": {
     "bar": "2026-12-28T18:30:00+03:00",
     "trigger": 221350.0,
     "structural_high": 221925.0,
-    "waited": 2
+    "waited": 3
   },
   "virtual_position": null
 }
