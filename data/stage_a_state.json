@@ -1,8 +1,17 @@
 {
   "version": "stage-a-1",
   "instrument": "MXH7",
-  "state": "WATCH",
-  "last_bar": "2026-12-29T21:15:00+03:00",
+  "state": "CONFIRMED",
+  "last_bar": "2026-12-29T23:45:00+03:00",
   "armed": null,
-  "virtual_position": null
+  "virtual_position": {
+    "entry": 221625,
+    "stop": 222000,
+    "risk_points": 375,
+    "risk_rub_1_contract": 375,
+    "target": 220875,
+    "contracts": 1,
+    "confirmed_bar": "2026-12-29T22:50:00+03:00",
+    "stop_buffer_points": 32.0455
+  }
 }
