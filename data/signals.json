@@ -1,19 +1,19 @@
 {
   "instrument": "MXH7",
   "source": "moex",
-  "generated_msk": "2026-12-30T17:30:30.982672+03:00",
+  "generated_msk": "2026-12-30T17:35:35.058568+03:00",
   "delay": "Бесплатный ISS: 15+ минут. Отсекаем последние 16 минут и незакрытые свечи.",
   "timeframes": [
     {
       "timeframe": "5m",
-      "last_finished_candle_start_msk": "2026-12-30T17:05:00+03:00",
+      "last_finished_candle_start_msk": "2026-12-30T17:10:00+03:00",
       "age_minutes": 26,
-      "close": 222450.0,
-      "volume": 284.0,
-      "rsi14": 60.39,
-      "jaw_blue": 221968.18,
-      "teeth_red": 222049.52,
-      "lips_green": 222187.88,
+      "close": 222525.0,
+      "volume": 273.0,
+      "rsi14": 62.22,
+      "jaw_blue": 221970.63,
+      "teeth_red": 222091.77,
+      "lips_green": 222217.8,
       "allig_bearish": false,
       "allig_bullish": true,
       "upper_fractal_level": 222350.0,
@@ -24,7 +24,7 @@
     {
       "timeframe": "H1",
       "last_finished_candle_start_msk": "2026-12-30T16:00:00+03:00",
-      "age_minutes": 91,
+      "age_minutes": 96,
       "close": 222375.0,
       "volume": 10380.0,
       "rsi14": 52.04,
@@ -41,7 +41,7 @@
     {
       "timeframe": "H4",
       "last_finished_candle_start_msk": "2026-12-30T13:00:00+03:00",
-      "age_minutes": 271,
+      "age_minutes": 276,
       "close": 222375.0,
       "volume": 35421.0,
       "rsi14": 44.85,
@@ -80,8 +80,8 @@
     },
     "health": {
       "status": "DELAYED",
-      "last_5m_end_msk": "2026-12-30T17:10:00+03:00",
-      "candle_end_age_minutes": 20.52,
+      "last_5m_end_msk": "2026-12-30T17:15:00+03:00",
+      "candle_end_age_minutes": 20.58,
       "stale_after_minutes": 31,
       "expected_iss_delay_minutes": 16,
       "new_signals_allowed": true,
@@ -89,7 +89,7 @@
     },
     "armed": null,
     "virtual_position": null,
-    "last_processed_bar": "2026-12-30T17:05:00+03:00",
+    "last_processed_bar": "2026-12-30T17:10:00+03:00",
     "transition_count": 80,
     "recent_transitions": [
       {
@@ -337,11 +337,11 @@
     ],
     "execution_note": "Только виртуальная модель по задержанным закрытым свечам. Фактических заявок и изменений портфеля нет; риск без комиссий и проскальзывания."
   },
-  "code_sha": "9076d02af376e18a478d28b6918e5dcf4e3ab834",
+  "code_sha": "0a19ac11eff3a40d7841cda6a8d1337acbed5897",
   "runtime": {
     "status": "DELAYED",
-    "attempted_msk": "2026-12-30T17:30:38.724294+03:00",
-    "last_successful_calculation_msk": "2026-12-30T17:30:30.982672+03:00",
+    "attempted_msk": "2026-12-30T17:35:41.485548+03:00",
+    "last_successful_calculation_msk": "2026-12-30T17:35:35.058568+03:00",
     "instrument": "MXH7",
     "attempts": 1,
     "failure": null
