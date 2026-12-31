@@ -340,14 +340,14 @@
   "code_sha": "f6a67afdecc15708c41f18f266c5571a93a012fc",
   "runtime": {
     "status": "STALE",
-    "attempted_msk": "2026-12-31T19:25:49.560127+03:00",
+    "attempted_msk": "2026-12-31T19:48:03.666797+03:00",
     "last_successful_calculation_msk": "2026-12-30T23:18:58.413045+03:00",
     "attempts": 3,
     "attempted_instrument": "MXH7",
     "failure": {
       "phase": "fetch",
       "error": "Calculated candles stale or wrong instrument",
-      "attempted_msk": "2026-12-31T19:25:49.559542+03:00"
+      "attempted_msk": "2026-12-31T19:48:03.666245+03:00"
     }
   }
 }
