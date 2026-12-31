@@ -1,12 +1,12 @@
 {
   "status": "STALE",
-  "attempted_msk": "2026-12-31T20:06:03.048870+03:00",
+  "attempted_msk": "2026-12-31T20:27:14.651104+03:00",
   "last_successful_calculation_msk": "2026-12-30T23:18:58.413045+03:00",
   "attempts": 3,
   "attempted_instrument": "MXH7",
   "failure": {
     "phase": "fetch",
-    "error": "Calculated candles stale or wrong instrument",
-    "attempted_msk": "2026-12-31T20:06:03.048047+03:00"
+    "error": "Active contract discovery: HTTPSConnectionPool(host='iss.moex.com', port=443): Max retries exceeded with url: /iss/engines/futures/markets/forts/boards/RFUD/securities.json?iss.meta=off&iss.only=securities%2Cmarketdata&securities.columns=SECID%2CSHORTNAME%2CLASTTRADEDATE%2CPREVOPENPOSITION%2CMINSTEP%2CSTEPPRICE&marketdata.columns=SECID%2COPENPOSITION (Caused by ConnectTimeoutError(<HTTPSConnection(host='iss.moex.com', port=443) at 0x7f73fa5e8d70>, 'Connection to iss.moex.com timed out. (connect timeout=25)'))",
+    "attempted_msk": "2026-12-31T20:27:14.650559+03:00"
   }
 }
