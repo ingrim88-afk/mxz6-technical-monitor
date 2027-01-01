@@ -1,12 +1,12 @@
 {
   "status": "STALE",
-  "attempted_msk": "2027-01-01T20:41:01.039892+03:00",
+  "attempted_msk": "2027-01-01T21:00:52.614026+03:00",
   "last_successful_calculation_msk": "2026-12-31T23:40:59.294336+03:00",
   "attempts": 3,
   "attempted_instrument": "MXH7",
   "failure": {
     "phase": "fetch",
     "error": "Calculated candles stale or wrong instrument",
-    "attempted_msk": "2027-01-01T20:41:01.039026+03:00"
+    "attempted_msk": "2027-01-01T21:00:52.613453+03:00"
   }
 }
