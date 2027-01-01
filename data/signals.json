@@ -66,7 +66,7 @@
     "replay_note": "История обрабатывается по порядку закрытия. Поздно обнаруженные события виртуальны и не являются текущей командой на вход.",
     "new_signals_allowed": false,
     "no_chase_passed": true,
-    "entry_gate": "OUTSIDE_MONITOR_SESSION",
+    "entry_gate": "CALCULATION_FAILED",
     "rules": {
       "atr_period": 14,
       "min_rsi": 30,
@@ -79,7 +79,7 @@
       "armed_bars": 6
     },
     "health": {
-      "status": "OFF_HOURS",
+      "status": "STALE",
       "last_5m_end_msk": "2026-12-30T23:50:00+03:00",
       "candle_end_age_minutes": 1430.99,
       "stale_after_minutes": 31,
@@ -339,11 +339,15 @@
   },
   "code_sha": "6108050204aeee84f0823cc17e34ed8fc7b3ff0c",
   "runtime": {
-    "status": "OFF_HOURS",
-    "attempted_msk": "2026-12-31T23:41:06.783821+03:00",
+    "status": "STALE",
+    "attempted_msk": "2027-01-01T17:08:27.345585+03:00",
     "last_successful_calculation_msk": "2026-12-31T23:40:59.294336+03:00",
-    "instrument": "MXH7",
-    "attempts": 1,
-    "failure": null
+    "attempts": 3,
+    "attempted_instrument": "MXH7",
+    "failure": {
+      "phase": "fetch",
+      "error": "Calculated candles stale or wrong instrument",
+      "attempted_msk": "2027-01-01T17:08:27.344739+03:00"
+    }
   }
 }
