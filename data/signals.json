@@ -1,13 +1,13 @@
 {
   "instrument": "MXH7",
   "source": "moex",
-  "generated_msk": "2026-12-31T23:40:59.294336+03:00",
+  "generated_msk": "2027-01-02T00:17:10.988071+03:00",
   "delay": "Бесплатный ISS: 15+ минут. Отсекаем последние 16 минут и незакрытые свечи.",
   "timeframes": [
     {
       "timeframe": "5m",
       "last_finished_candle_start_msk": "2026-12-30T23:45:00+03:00",
-      "age_minutes": 1436,
+      "age_minutes": 2912,
       "close": 223200.0,
       "volume": 869.0,
       "rsi14": 55.13,
@@ -24,7 +24,7 @@
     {
       "timeframe": "H1",
       "last_finished_candle_start_msk": "2026-12-30T23:00:00+03:00",
-      "age_minutes": 1481,
+      "age_minutes": 2957,
       "close": 223200.0,
       "volume": 4351.0,
       "rsi14": 56.74,
@@ -41,7 +41,7 @@
     {
       "timeframe": "H4",
       "last_finished_candle_start_msk": "2026-12-30T21:00:00+03:00",
-      "age_minutes": 1601,
+      "age_minutes": 3077,
       "close": 223200.0,
       "volume": 10786.0,
       "rsi14": 49.51,
@@ -66,7 +66,7 @@
     "replay_note": "История обрабатывается по порядку закрытия. Поздно обнаруженные события виртуальны и не являются текущей командой на вход.",
     "new_signals_allowed": false,
     "no_chase_passed": true,
-    "entry_gate": "CALCULATION_FAILED",
+    "entry_gate": "OUTSIDE_MONITOR_SESSION",
     "rules": {
       "atr_period": 14,
       "min_rsi": 30,
@@ -79,9 +79,9 @@
       "armed_bars": 6
     },
     "health": {
-      "status": "STALE",
+      "status": "OFF_HOURS",
       "last_5m_end_msk": "2026-12-30T23:50:00+03:00",
-      "candle_end_age_minutes": 1430.99,
+      "candle_end_age_minutes": 2907.18,
       "stale_after_minutes": 31,
       "expected_iss_delay_minutes": 16,
       "new_signals_allowed": false,
@@ -337,17 +337,13 @@
     ],
     "execution_note": "Только виртуальная модель по задержанным закрытым свечам. Фактических заявок и изменений портфеля нет; риск без комиссий и проскальзывания."
   },
-  "code_sha": "6108050204aeee84f0823cc17e34ed8fc7b3ff0c",
+  "code_sha": "f6d9941cfc2b21596e8aaccdf3fc472d15960c84",
   "runtime": {
-    "status": "STALE",
-    "attempted_msk": "2027-01-01T21:40:51.641404+03:00",
-    "last_successful_calculation_msk": "2026-12-31T23:40:59.294336+03:00",
-    "attempts": 3,
-    "attempted_instrument": "MXH7",
-    "failure": {
-      "phase": "fetch",
-      "error": "Calculated candles stale or wrong instrument",
-      "attempted_msk": "2027-01-01T21:40:51.640752+03:00"
-    }
+    "status": "OFF_HOURS",
+    "attempted_msk": "2027-01-02T00:17:17.172522+03:00",
+    "last_successful_calculation_msk": "2027-01-02T00:17:10.988071+03:00",
+    "instrument": "MXH7",
+    "attempts": 1,
+    "failure": null
   }
 }
